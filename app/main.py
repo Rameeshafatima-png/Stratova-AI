@@ -1,3 +1,4 @@
+import os
 import logging,uuid,datetime
 from pathlib import Path
 from fastapi import FastAPI,HTTPException
@@ -10,8 +11,15 @@ from app.report import create_pdf
 logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(name)s: %(message)s')
 log=logging.getLogger('stratova')
 app=FastAPI(title='Stratova AI',description='Six-agent startup strategy advisor',version='1.0.0')
-BASE=Path(__file__).resolve().parent;STATIC=BASE/'static';PDFDIR=BASE.parent/'generated';PDFDIR.mkdir(exist_ok=True)
-@app.on_event('startup')
+BASE = Path(__file__).resolve().parent
+STATIC = BASE / "static"
+
+if os.environ.get("VERCEL"):
+    PDFDIR = Path("/tmp/generated")
+else:
+    PDFDIR = BASE.parent / "generated"
+
+PDFDIR.mkdir(parents=True, exist_ok=True)
 def startup():init_db();log.info('Database initialized')
 @app.get('/api/health')
 def health():
