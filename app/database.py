@@ -7,7 +7,7 @@ from pathlib import Path
 from app.config import DATABASE_PATH
 
 
-# Vercel serverless environment uses temporary writable storage.
+# Database location
 if os.environ.get("VERCEL"):
     DB_PATH = Path("/tmp/stratova.db")
 else:
@@ -23,6 +23,21 @@ def connect():
     )
 
     connection.row_factory = sqlite3.Row
+
+    # Ensure the table exists before any database operation
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS strategies (
+            id TEXT PRIMARY KEY,
+            created_at TEXT,
+            idea TEXT,
+            industry TEXT,
+            status TEXT,
+            data_json TEXT
+        )
+    """)
+
+    connection.commit()
+
     return connection
 
 
@@ -38,7 +53,6 @@ def init_db():
                 data_json TEXT
             )
         """)
-
         connection.commit()
 
 
@@ -59,7 +73,6 @@ def save_strategy(i, t, idea, industry, status, data):
                 json.dumps(data, ensure_ascii=False)
             )
         )
-
         connection.commit()
 
 
@@ -77,7 +90,6 @@ def update_strategy(i, status, data):
                 i
             )
         )
-
         connection.commit()
 
 
