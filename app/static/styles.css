@@ -10,3 +10,157 @@
 #progress-list>div span{color:#a78bfa;font-size:16px}
 #approve:disabled{opacity:.65;cursor:default}
 .status.approved{color:#80e5bd;border-color:rgba(69,214,161,.25);background:rgba(69,214,161,.08)}
+
+
+/* ==========================================
+   STRATOVA AI - MARKDOWN REPORT FIX
+========================================== */
+
+.markdown-content {
+    line-height: 1.85;
+    font-size: 15px;
+    color: var(--text, #e5e7eb);
+    overflow-wrap: anywhere;
+}
+
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5 {
+    margin: 24px 0 12px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.markdown-content h2 {
+    font-size: 23px;
+}
+
+.markdown-content h3 {
+    font-size: 19px;
+}
+
+.markdown-content h4 {
+    font-size: 16px;
+}
+
+.markdown-content p {
+    margin: 0 0 16px;
+}
+
+.markdown-content strong {
+    font-weight: 700;
+    color: inherit;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    padding-left: 24px;
+    margin: 12px 0 20px;
+}
+
+.markdown-content li {
+    margin: 7px 0;
+    line-height: 1.75;
+}
+
+.markdown-content blockquote {
+    margin: 18px 0;
+    padding: 14px 18px;
+    border-left: 3px solid #a78bfa;
+    background: rgba(139, 92, 246, 0.08);
+    border-radius: 0 10px 10px 0;
+}
+
+.markdown-content hr {
+    border: 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    margin: 24px 0;
+}
+
+.markdown-content code {
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: rgba(139, 92, 246, 0.13);
+    font-size: 0.9em;
+}
+
+/* Tables */
+
+.markdown-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 24px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 12px;
+}
+
+.markdown-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.markdown-table th {
+    padding: 13px 15px;
+    text-align: left;
+    font-weight: 700;
+    background: rgba(139, 92, 246, 0.12);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.markdown-table td {
+    padding: 13px 15px;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.markdown-table tr:last-child td {
+    border-bottom: none;
+}
+
+.markdown-table tbody tr:hover {
+    background: rgba(139, 92, 246, 0.045);
+}
+
+.empty-content {
+    opacity: 0.65;
+    font-style: italic;
+}
+
+/* Cards */
+
+.swot-card,
+.canvas-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.swot-card li {
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .markdown-content {
+        font-size: 14px;
+    }
+
+.markdown-content h2 {
+        font-size: 20px;
+    }
+
+.markdown-content h3 {
+        font-size: 17px;
+    }
+
+.markdown-table {
+        min-width: 520px;
+    }
+}
+

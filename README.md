@@ -1,218 +1,242 @@
 # Stratova AI
 ### AI-Powered Startup Strategy Advisor
 
-Stratova AI transforms startup ideas into structured business strategies through a collaborative multi-agent AI system. It analyzes ideas across multiple business dimensions and generates actionable insights to help founders evaluate, plan, and refine their ventures.
+**Transform startup ideas into structured, data-driven business strategies using a multi-agent AI system.**
 
-The platform combines AI agent orchestration, business analysis, market research workflows, financial planning, and structured report generation in one integrated application.
+Stratova AI is an intelligent startup strategy platform that analyzes business ideas through specialized AI agents. It helps aspiring founders evaluate their ideas, understand market opportunities, identify competitors, plan business models, estimate finances, and prepare investor-ready strategies.
+
+Instead of relying on one AI response, Stratova uses a collaborative multi-agent architecture powered by LangGraph, FastAPI, and Groq.
 
 ---
 
 ## Overview
 
-Building a startup requires research, strategic planning, financial evaluation, competitive analysis, and a clear business model. Stratova AI brings these processes together through specialized AI agents that collaborate to analyze a startup idea and produce a comprehensive strategic report.
+Starting a business requires research, planning, market understanding, financial estimation, and strategic decision-making. Stratova AI brings these processes together into one intelligent platform.
 
-Users can submit an idea, run a multi-agent analysis, review the generated strategy, explore individual agent insights, and save their reports for future reference.
+Users provide their startup idea and relevant business information. The system processes the input through specialized AI agents, combines their findings, and generates a comprehensive startup strategy report.
 
----
+### Core Capabilities
 
-## Key Features
-
-### Multi-Agent AI Analysis
-A coordinated workflow of specialized AI agents designed to analyze different aspects of a startup idea.
-
-### Idea Validation
-Evaluates the startup concept, its problem-solution alignment, target audience, potential value proposition, and feasibility.
-
-### Market Research
-Analyzes the market opportunity, customer segments, industry context, potential demand, and growth considerations.
-
-### Competitor Analysis
-Identifies competitive factors, market positioning, differentiation opportunities, and potential competitive challenges.
-
-### Business Model Development
-Develops a structured business model covering value proposition, customer segments, revenue streams, channels, and operational considerations.
-
-### Financial Planning
-Generates preliminary financial considerations, revenue assumptions, cost categories, financial projections, and sustainability insights.
-
-### Investor Pitch Generation
-Organizes startup strategy into an investor-oriented overview covering the business concept, opportunity, positioning, and growth strategy.
-
-### SWOT Analysis
-Generates a structured assessment of strengths, weaknesses, opportunities, and threats.
-
-### Business Model Canvas
-Provides a structured business model canvas to help visualize the startup's core business components.
-
-### AI-Generated Reports
-Combines the outputs of the analysis workflow into an organized strategic report.
-
-### Report History
-Stores previous analyses in a local database for reviewing and accessing generated reports.
-
-### PDF Export
-Allows users to export their completed strategy reports for documentation and presentation.
-
-### AI and Baseline Modes
-Supports AI-powered analysis through Groq and a baseline fallback mode when AI credentials are unavailable.
+- AI-powered startup idea validation
+- Market research and opportunity analysis
+- Competitor analysis
+- Business model development
+- Financial planning and projections
+- Risk assessment
+- Investor pitch preparation
+- AI-generated strategic recommendations
+- Human approval workflow
+- Strategy report generation
+- Persistent report history
+- PDF report export
 
 ---
 
 ## System Architecture
 
-Stratova AI follows a modular architecture combining a FastAPI application, a LangGraph-based agent workflow, AI-powered analysis, persistent storage, and a browser-based interface.
+Stratova AI follows a multi-agent architecture orchestrated using LangGraph.
 
-```text
-                    USER
-                     |
-                     v
-              STRATOVA AI UI
-              HTML / CSS / JS
-                     |
-                     v
-                 FASTAPI
-                     |
-                     v
-              LANGGRAPH WORKFLOW
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-       Idea      Market    Competitor
-     Validation  Research   Analysis
-          |          |          |
-          +----------+----------+
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-       Business   Financial   Investor
-        Model     Planning     Pitch
-                     |
-                     v
-              STRATEGY REPORT
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-        SWOT      Business     PDF
-                  Canvas      Export
-                     |
-                     v
-               SQLITE DATABASE
+```mermaid
+flowchart TD
+    A[Founder / User] --> B[Stratova AI Frontend]
+    B --> C[FastAPI Backend]
+    C --> D[Input Validation]
+    D --> E[LangGraph Orchestrator]
+
+    E --> F[Idea Validation Agent]
+    F --> G[Market Research Agent]
+    G --> H[Competitor Analysis Agent]
+    H --> I[Business Model Agent]
+    I --> J[Financial Planning Agent]
+    J --> K[Investor Pitch Agent]
+
+    F -.-> L[Groq LLM]
+    G -.-> L
+    H -.-> L
+    I -.-> L
+    J -.-> L
+    K -.-> L
+
+    K --> M[Strategy Report Generator]
+    M --> N[Structured Strategy Output]
+
+    N --> O[Frontend Report Dashboard]
+    N --> P[SQLite Database]
+
+    O --> Q[Founder Review]
+    Q --> R[Approval Workflow]
+    R --> P
+
+    P --> S[Strategy History]
+    O --> T[PDF Export]
 ```
 
 ---
 
-## AI Agents
+## How the System Works
+
+### 1. Startup Idea Submission
+
+The founder submits their startup idea through the web interface.
+
+The platform accepts information such as:
+
+- Startup idea
+- Industry
+- Target customers
+- Launch geography
+- Initial budget
+- Founder background and context
+
+The backend validates and prepares the information for analysis.
+
+### 2. Multi-Agent Orchestration
+
+LangGraph manages the execution workflow and coordinates the specialized agents.
+
+Each agent receives the relevant startup context, performs its assigned analysis, and returns structured results for the next stage.
+
+### 3. Specialized AI Agents
 
 | Agent | Responsibility |
 |---|---|
-| Idea Validation Agent | Evaluates startup feasibility and the core business concept |
-| Market Research Agent | Analyzes the target market, customer segments, and opportunity |
-| Competitor Analysis Agent | Evaluates competitive positioning and differentiation |
-| Business Model Agent | Develops business model components and revenue strategies |
-| Financial Planning Agent | Estimates financial considerations and planning assumptions |
-| Investor Pitch Agent | Synthesizes the strategy into an investor-oriented narrative |
+| Idea Validation Agent | Evaluates feasibility, problem relevance, strengths, weaknesses, and assumptions. |
+| Market Research Agent | Analyzes target market, customer demand, market trends, and potential opportunities. |
+| Competitor Analysis Agent | Identifies competitive positioning, competitor strengths, weaknesses, and differentiation opportunities. |
+| Business Model Agent | Recommends revenue streams, pricing approaches, value propositions, and business model strategies. |
+| Financial Planning Agent | Develops estimated startup costs, revenue scenarios, expenses, financial assumptions, and break-even considerations. |
+| Investor Pitch Agent | Synthesizes the strategic findings into an investor-oriented business summary and pitch structure. |
 
-The agents operate through a coordinated workflow, passing relevant strategic information between stages to produce a comprehensive final analysis.
+### 4. AI Processing
+
+The specialized agents use the Groq API to generate their respective analyses.
+
+The orchestration layer coordinates the agents, manages their outputs, and combines the information into a unified strategic report.
+
+### 5. Strategy Report Generation
+
+The system compiles the analysis into a structured report containing:
+
+- Executive Summary
+- Idea Validation
+- Market Opportunity
+- Target Audience
+- Competitor Analysis
+- SWOT Analysis
+- Business Model
+- Financial Strategy
+- Risks and Challenges
+- Growth Strategy
+- Strategic Recommendations
+- Investor Pitch
+
+### 6. Human Approval
+
+The generated strategy is presented to the founder for review.
+
+The founder can review the recommendations and use the approval workflow before marking the strategy as approved.
+
+### 7. Storage and History
+
+Strategy reports and relevant information are stored using SQLite.
+
+Users can access previously generated reports through the history section.
+
+### 8. Export
+
+The generated strategy can be exported as a PDF report for documentation, presentations, or project review.
 
 ---
 
 ## Technology Stack
 
 ### Backend
+
 - Python
 - FastAPI
 - LangGraph
 - Groq API
-- Pydantic
+- SQLite
+
+### AI & Agent Framework
+
+- Large Language Models
+- Multi-Agent Workflow
+- State-Based Orchestration
+- Specialized Agent Prompts
+- Structured Output Processing
 
 ### Frontend
+
 - HTML5
 - CSS3
 - JavaScript
-- Responsive UI
-- Interactive analysis interface
+- Responsive Dashboard UI
+- Interactive Report Components
 
-### Database
-- SQLite
+### Development Tools
 
-### AI & Workflow
-- Large Language Models
-- Multi-Agent Workflow
-- Graph-Based Orchestration
-- Structured AI Outputs
-- Knowledge-Based Context
-
-### Reporting
-- PDF Report Generation
-- SWOT Analysis
-- Business Model Canvas
-- Strategic Report Formatting
+- Git
+- GitHub
+- Uvicorn
+- Visual Studio Code
 
 ---
 
 ## Project Structure
 
 ```text
-Stratova-AI/
+Stratova_AI/
 │
 ├── app/
 │   ├── main.py
-│   ├── graph.py
-│   ├── agents.py
-│   ├── database.py
-│   ├── rag.py
-│   ├── report.py
-│   ├── schemas.py
 │   ├── config.py
-│   │
-│   └── static/
-│       ├── index.html
-│       ├── styles.css
-│       └── app.js
+│   ├── agents.py
+│   ├── graph.py
+│   ├── database.py
+│   └── ...
 │
-├── knowledge/
-│   └── startup_knowledge.md
+├── static/
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+│
+├── data/
 │
 ├── tests/
-│   └── test_health.py
 │
+├── requirements.txt
 ├── .env.example
 ├── .gitignore
-├── requirements.txt
-├── render.yaml
-├── ARCHITECTURE.md
-├── DEMO_SCRIPT.md
 └── README.md
 ```
 
+*Note: Adjust the file tree to match the final repository structure.*
+
 ---
 
-## Getting Started
+## Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Rameeshafatima-png/Stratova-AI.git
+```
+
+```bash
 cd Stratova-AI
 ```
 
 ### 2. Create a Virtual Environment
 
-Windows:
-
 ```bash
 python -m venv .venv
-.venv\Scripts\activate
 ```
 
-macOS / Linux:
+Activate it on Windows:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+```powershell
+.venv\Scripts\activate
 ```
 
 ### 3. Install Dependencies
@@ -223,19 +247,19 @@ pip install -r requirements.txt
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the project root and configure the required environment variables.
+Create a `.env` file in the project root.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=your_configured_model
 ```
 
-AI credentials are required for Groq-powered analysis. The application also supports baseline mode when AI credentials are not configured.
+Replace the placeholder values with your own API credentials and configured model.
 
 ### 5. Run the Application
 
 ```bash
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
 ### 6. Open the Application
@@ -246,7 +270,21 @@ Visit:
 http://127.0.0.1:8000
 ```
 
-API documentation:
+---
+
+## API
+
+The backend provides API endpoints for strategy generation, retrieval, approval, and application health.
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/` | GET | Serves the frontend application |
+| `/health` | GET | Checks application health |
+| `/api/analyze` | POST | Generates a startup strategy |
+| Strategy approval endpoint | POST | Approves a generated strategy |
+| Strategy history endpoint | GET | Retrieves saved strategy reports |
+
+For API testing and documentation, open:
 
 ```text
 http://127.0.0.1:8000/docs
@@ -256,116 +294,92 @@ http://127.0.0.1:8000/docs
 
 ## Workflow
 
-1. Enter a startup idea.
-2. Provide relevant business context.
-3. Start the strategic analysis.
-4. Follow the multi-agent workflow.
-5. Review individual agent outputs.
-6. Explore the consolidated strategy.
-7. Review SWOT and business model insights.
-8. Approve and export the report.
-9. Access previous analyses through report history.
+```mermaid
+sequenceDiagram
+    actor Founder
+    participant UI as Frontend
+    participant API as FastAPI
+    participant LG as LangGraph
+    participant AI as Groq
+    participant DB as SQLite
 
----
+    Founder->>UI: Submit startup idea
+    UI->>API: Send analysis request
+    API->>LG: Initialize strategy workflow
 
-## Example Startup Ideas
+    LG->>AI: Idea validation
+    AI-->>LG: Validation results
 
-The application can be tested with ideas such as:
+    LG->>AI: Market research
+    AI-->>LG: Market analysis
 
-- AI-powered personal finance assistant
-- Online marketplace for local food businesses
-- Appointment and management platform for clinics
-- AI-powered educational learning assistant
-- Sustainable fashion marketplace
-- Smart inventory management platform
+    LG->>AI: Competitor analysis
+    AI-->>LG: Competitive insights
 
----
+    LG->>AI: Business model
+    AI-->>LG: Business strategy
 
-## API
+    LG->>AI: Financial planning
+    AI-->>LG: Financial estimates
 
-The application exposes API endpoints through FastAPI.
+    LG->>AI: Investor pitch
+    AI-->>LG: Pitch summary
 
-| Endpoint | Description |
-|---|---|
-| `GET /` | Serves the web application |
-| `GET /health` | Health check |
-| `POST /analyze` | Runs startup strategy analysis |
-| `GET /reports` | Retrieves saved report history |
-| `GET /reports/{id}` | Retrieves a report |
-| `POST /reports/{id}/approve` | Approves a report |
-| `GET /reports/{id}/pdf` | Exports a report as PDF |
+    LG-->>API: Complete strategy report
+    API->>DB: Save strategy
+    API-->>UI: Return report
 
-Refer to the interactive API documentation at `/docs` for available endpoints and request schemas.
-
----
-
-## Environment Configuration
-
-| Variable | Description |
-|---|---|
-| `GROQ_API_KEY` | API key for Groq-powered AI analysis |
-| `GROQ_MODEL` | Model identifier used by the AI workflow |
-
-Never commit your `.env` file or API credentials to version control.
-
----
-
-## Testing
-
-Run the test suite using:
-
-```bash
-pytest
+    UI-->>Founder: Display strategy
+    Founder->>UI: Review and approve
+    UI->>API: Approval request
+    API->>DB: Update approval status
+    API-->>UI: Approval confirmation
 ```
 
 ---
 
-## Design
+## Responsible AI Considerations
 
-Stratova AI features a dark, modern interface designed around a premium AI SaaS aesthetic.
+Stratova AI is designed as a strategic planning assistant, not a substitute for professional business, legal, or financial advice.
 
-- Dark visual foundation
-- Violet and purple gradient accents
-- Responsive layouts
-- Interactive strategy generation
-- Structured report cards
-- Agent workflow progress
-- Report history
-- Business strategy visualization
-
----
-
-## Limitations
-
-AI-generated market insights and financial projections are preliminary analytical outputs. They may contain assumptions, estimates, or incomplete information.
-
-Market claims, financial projections, and business recommendations should be independently validated before making real-world business or investment decisions.
+- AI-generated market findings may require independent verification.
+- Financial projections are estimates based on assumptions.
+- Recommendations should be reviewed before implementation.
+- Human approval is incorporated into the strategy workflow.
+- API credentials should be stored securely in environment variables.
+- Sensitive business information should be handled responsibly.
 
 ---
 
 ## Future Improvements
 
-- Real-time external market research integrations
-- Enhanced competitor intelligence
-- More advanced financial modeling
-- Industry-specific strategy templates
-- User authentication and workspaces
-- Cloud database integration
-- Collaboration and shared reports
-- Improved export and presentation formats
+- Real-time market research integrations
+- Verified competitor data
+- Interactive financial forecasting
+- Custom strategy regeneration
+- Team collaboration
+- Authentication and user-specific workspaces
+- Advanced downloadable business plans
+- Agent performance monitoring
+- Deployment and scalability improvements
+
+---
+
+## Project Objective
+
+Stratova AI demonstrates the practical implementation of an AI-powered multi-agent system combining backend development, LLM integration, workflow orchestration, database management, frontend development, and human-in-the-loop decision-making.
+
+The project transforms a simple startup idea into a structured strategic planning workflow through collaborative AI agents.
 
 ---
 
 ## Author
 
-**Rameesha Fatima**
-
-AI & Data Science Student | AI Developer
+**Rameesha Fatima**  
+AI & Data Science Student
 
 GitHub: [Rameeshafatima-png](https://github.com/Rameeshafatima-png)
 
 ---
 
-## License
-
-This project was developed as an AI and Data Science portfolio and capstone project.
+*Stratova AI — Ideas into Strategy.*

@@ -1,1 +1,521 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stratova AI — Ideas into Strategy</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/static/styles.css"></head><body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="shell"><aside class="sidebar"><div class="brand"><div class="mark">S</div><div><strong>stratova<span>.ai</span></strong><small>IDEAS INTO STRATEGY</small></div></div><p class="side-label">WORKSPACE</p><button class="nav active" id="new-nav">＋ &nbsp;New strategy</button><button class="nav" id="history-nav">◷ &nbsp;Strategy history</button><p class="side-label team-label">AI TEAM</p><div class="agent"><i></i> Idea validation</div><div class="agent"><i></i> Market research</div><div class="agent"><i></i> Competitor analysis</div><div class="agent"><i></i> Business model</div><div class="agent"><i></i> Financial planning</div><div class="agent"><i></i> Investor pitch</div><div class="sidebar-status"><span class="green"></span><span id="mode">Checking service</span><small>v1.0</small></div></aside><main class="main"><header class="topbar"><span>Workspace <b>/</b> <strong id="crumb">New strategy</strong></span><div class="pill"><i></i> Multi-agent system</div></header><section class="hero" id="hero"><div class="eyebrow">— &nbsp; AI-POWERED VENTURE INTELLIGENCE</div><h1>Turn your idea into<br><em>a clear strategy.</em></h1><p>Six specialized AI agents collaborate to pressure-test your idea, explore the market, plan the business, and build an investor-ready roadmap.</p><div class="stats"><div><b>06</b><small>Specialist agents</small></div><div><b>01</b><small>Unified strategy</small></div><div><b>360°</b><small>Venture analysis</small></div></div></section><section class="panel" id="form-panel"><div class="panel-head"><div><small>01 / YOUR VENTURE</small><h2>Describe your startup</h2><p>Start with your idea. Add context to make the strategy relevant.</p></div><div class="step">INPUT <span>→</span> ANALYSIS</div></div><form id="form"><label>Startup idea <sup>*</sup></label><textarea id="idea" minlength="10" maxlength="3000" required placeholder="Describe the problem, solution, and who it helps..."></textarea><div class="examples"><small>Try an example:</small><button type="button" data-example="An AI-powered personal finance app that helps university students track spending, plan budgets, and build healthy money habits.">Personal finance</button><button type="button" data-example="A marketplace connecting local home-based food businesses with nearby customers, offering discovery, pre-orders, and reliable delivery.">Food marketplace</button><button type="button" data-example="A SaaS platform for small clinics to automate appointment reminders, patient follow-ups, and daily admin workflows.">Clinic SaaS</button></div><div class="fields"><div><label>Industry</label><input id="industry" placeholder="e.g. FinTech, EdTech"></div><div><label>Target customers</label><input id="target" placeholder="e.g. university students"></div><div><label>Launch geography</label><input id="location" placeholder="e.g. Pakistan"></div><div><label>Initial budget</label><input id="budget" placeholder="e.g. $2,000 / bootstrapped"></div></div><label>Founder context <small>OPTIONAL</small></label><input id="context" placeholder="Skills, team, constraints, resources"><button class="primary" id="generate" type="submit">Generate strategy <span>↗</span></button><div class="disclaimer">◇ &nbsp; AI estimates are hypotheses—not verified market data.</div></form></section><section class="panel hidden" id="progress"><div class="panel-head"><div><small>02 / AGENT ORCHESTRATION</small><h2>Building your strategy</h2><p>Specialists are working through shared venture context.</p></div><div class="spinner"></div></div><div class="progress-list" id="progress-list"></div></section><section id="report" class="hidden"><div class="report-head"><div><small>03 / STRATEGY REPORT</small><h2 id="report-title">Your venture blueprint</h2><p id="meta"></p></div><div class="actions"><span id="status" class="status">Pending review</span><button id="approve">Approve & finalize ✓</button><button id="pdf" class="disabled">Export PDF ↓</button></div></div><div class="report-grid"><article class="report wide"><h3><b>01</b> Idea validation</h3><div id="validation" class="copy"></div></article><article class="report"><h3><b>02</b> Market research</h3><div id="market_research" class="copy"></div></article><article class="report"><h3><b>03</b> Competitor analysis</h3><div id="competitor_analysis" class="copy"></div></article><article class="report"><h3><b>04</b> Business model</h3><div id="business_model" class="copy"></div></article><article class="report"><h3><b>05</b> Financial plan</h3><div id="financial_plan" class="copy"></div></article><article class="report wide"><h3><b>06</b> Investor pitch</h3><div id="investor_pitch" class="copy"></div></article><article class="report wide"><h3><b>07</b> SWOT analysis</h3><div class="swot" id="swot"></div></article><article class="report wide"><h3><b>08</b> Business model canvas</h3><div class="canvas" id="canvas"></div></article></div></section><section class="panel hidden" id="history"><div class="panel-head"><div><small>WORKSPACE ARCHIVE</small><h2>Strategy history</h2><p>Previous analysis sessions saved locally.</p></div><button id="refresh" class="outline">Refresh ↻</button></div><div id="history-list"></div></section><footer><b>STRATOVA AI</b><span>Strategic clarity for the next big thing.</span></footer></main></div><div id="toast"></div><script src="/static/app.js"></script></body></html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Stratova AI — Ideas into Strategy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<link rel="stylesheet" href="/static/styles.css">
+
+</head>
+
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="mark">S</div>
+
+        <div>
+            <strong>stratova<span>.ai</span></strong>
+            <small>IDEAS INTO STRATEGY</small>
+        </div>
+    </div>
+
+    <p class="side-label">WORKSPACE</p>
+
+    <button class="nav active" id="new-nav">
+        ＋ &nbsp;New strategy
+    </button>
+
+    <button class="nav" id="history-nav">
+        ◷ &nbsp;Strategy history
+    </button>
+
+    <p class="side-label team-label">AI TEAM</p>
+
+    <div class="agent"><i></i> Idea validation</div>
+    <div class="agent"><i></i> Market research</div>
+    <div class="agent"><i></i> Competitor analysis</div>
+    <div class="agent"><i></i> Business model</div>
+    <div class="agent"><i></i> Financial planning</div>
+    <div class="agent"><i></i> Investor pitch</div>
+
+    <div class="sidebar-status">
+        <span class="green"></span>
+        <span id="mode">Checking service</span>
+        <small>v1.0</small>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+        <span>
+            Workspace
+            <b>/</b>
+            <strong id="crumb">New strategy</strong>
+        </span>
+
+        <div class="pill">
+            <i></i>
+            Multi-agent system
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+
+        <div class="eyebrow">
+            — &nbsp; AI-POWERED VENTURE INTELLIGENCE
+        </div>
+
+        <h1>
+            Turn your idea into<br>
+            <em>a clear strategy.</em>
+        </h1>
+
+        <p>
+            Six specialized AI agents collaborate to pressure-test
+            your idea, explore the market, plan the business,
+            and build an investor-ready roadmap.
+        </p>
+
+        <div class="stats">
+
+            <div>
+                <b>06</b>
+                <small>Specialist agents</small>
+            </div>
+
+            <div>
+                <b>01</b>
+                <small>Unified strategy</small>
+            </div>
+
+            <div>
+                <b>360°</b>
+                <small>Venture analysis</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STARTUP INPUT -->
+    <section class="panel" id="form-panel">
+
+        <div class="panel-head">
+
+            <div>
+                <small>01 / YOUR VENTURE</small>
+
+                <h2>Describe your startup</h2>
+
+                <p>
+                    Start with your idea. Add context to make
+                    the strategy relevant.
+                </p>
+            </div>
+
+            <div class="step">
+                INPUT <span>→</span> ANALYSIS
+            </div>
+
+        </div>
+
+
+        <form id="form">
+
+            <!-- STARTUP IDEA -->
+            <label for="idea">
+                Startup idea <sup>*</sup>
+            </label>
+
+            <textarea
+                id="idea"
+                minlength="10"
+                maxlength="3000"
+                required
+                placeholder="Describe the problem, solution, and who it helps..."
+            ></textarea>
+
+
+            <!-- EXAMPLE BUTTONS -->
+            <div class="examples">
+
+                <small>Try an example:</small>
+
+
+                <!-- PERSONAL FINANCE -->
+                <button
+                    type="button"
+                    data-example="An AI-powered personal finance app that helps university students track spending, plan budgets, and build healthy money habits."
+                    data-industry="FinTech / AI"
+                    data-target="University students and young adults"
+                    data-location="Pakistan"
+                    data-budget="$2,000 / Bootstrapped"
+                    data-context="Solo founder building an MVP with AI-powered budgeting and financial education features."
+                >
+                    Personal finance
+                </button>
+
+
+                <!-- FOOD MARKETPLACE -->
+                <button
+                    type="button"
+                    data-example="A marketplace connecting local home-based food businesses with nearby customers, offering discovery, pre-orders, and reliable delivery."
+                    data-industry="FoodTech / Marketplace"
+                    data-target="Local customers, home bakers, home chefs, and small food businesses"
+                    data-location="Karachi, Pakistan"
+                    data-budget="$5,000 / Bootstrapped"
+                    data-context="Early-stage founder building a digital marketplace with limited initial resources."
+                >
+                    Food marketplace
+                </button>
+
+
+                <!-- CLINIC SAAS -->
+                <button
+                    type="button"
+                    data-example="A SaaS platform for small clinics to automate appointment reminders, patient follow-ups, and daily admin workflows."
+                    data-industry="HealthTech / SaaS"
+                    data-target="Small clinics, doctors, receptionists, and clinic administrators"
+                    data-location="Pakistan"
+                    data-budget="$10,000"
+                    data-context="Small founding team focused on building an affordable clinic automation MVP."
+                >
+                    Clinic SaaS
+                </button>
+
+            </div>
+
+
+            <!-- ADDITIONAL FIELDS -->
+            <div class="fields">
+
+                <div>
+                    <label for="industry">Industry</label>
+
+                    <input
+                        id="industry"
+                        type="text"
+                        placeholder="e.g. FinTech, EdTech"
+                    >
+                </div>
+
+
+                <div>
+                    <label for="target">Target customers</label>
+
+                    <input
+                        id="target"
+                        type="text"
+                        placeholder="e.g. university students"
+                    >
+                </div>
+
+
+                <div>
+                    <label for="location">Launch geography</label>
+
+                    <input
+                        id="location"
+                        type="text"
+                        placeholder="e.g. Pakistan"
+                    >
+                </div>
+
+
+                <div>
+                    <label for="budget">Initial budget</label>
+
+                    <input
+                        id="budget"
+                        type="text"
+                        placeholder="e.g. $2,000 / bootstrapped"
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- FOUNDER CONTEXT -->
+            <label for="context">
+                Founder context
+                <small>OPTIONAL</small>
+            </label>
+
+            <input
+                id="context"
+                type="text"
+                placeholder="Skills, team, constraints, resources"
+            >
+
+
+            <!-- GENERATE BUTTON -->
+            <button
+                class="primary"
+                id="generate"
+                type="submit"
+            >
+                Generate strategy
+                <span>↗</span>
+            </button>
+
+
+            <div class="disclaimer">
+                ◇ &nbsp; AI estimates are hypotheses—not verified market data.
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- AGENT PROGRESS -->
+    <section class="panel hidden" id="progress">
+
+        <div class="panel-head">
+
+            <div>
+                <small>02 / AGENT ORCHESTRATION</small>
+
+                <h2>Building your strategy</h2>
+
+                <p>
+                    Specialists are working through shared venture context.
+                </p>
+            </div>
+
+            <div class="spinner"></div>
+
+        </div>
+
+        <div class="progress-list" id="progress-list"></div>
+
+    </section>
+
+
+    <!-- STRATEGY REPORT -->
+    <section id="report" class="hidden">
+
+        <div class="report-head">
+
+            <div>
+                <small>03 / STRATEGY REPORT</small>
+
+                <h2 id="report-title">
+                    Your venture blueprint
+                </h2>
+
+                <p id="meta"></p>
+            </div>
+
+
+            <div class="actions">
+
+                <span id="status" class="status">
+                    Pending review
+                </span>
+
+                <button id="approve">
+                    Approve & finalize ✓
+                </button>
+
+                <button id="pdf" class="disabled">
+                    Export PDF ↓
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPORT CARDS -->
+        <div class="report-grid">
+
+
+            <!-- IDEA VALIDATION -->
+            <article class="report wide">
+
+                <h3>
+                    <b>01</b>
+                    Idea validation
+                </h3>
+
+                <div id="validation" class="copy"></div>
+
+            </article>
+
+
+            <!-- MARKET RESEARCH -->
+            <article class="report">
+
+                <h3>
+                    <b>02</b>
+                    Market research
+                </h3>
+
+                <div id="market_research" class="copy"></div>
+
+            </article>
+
+
+            <!-- COMPETITORS -->
+            <article class="report">
+
+                <h3>
+                    <b>03</b>
+                    Competitor analysis
+                </h3>
+
+                <div id="competitor_analysis" class="copy"></div>
+
+            </article>
+
+
+            <!-- BUSINESS MODEL -->
+            <article class="report">
+
+                <h3>
+                    <b>04</b>
+                    Business model
+                </h3>
+
+                <div id="business_model" class="copy"></div>
+
+            </article>
+
+
+            <!-- FINANCIAL PLAN -->
+            <article class="report">
+
+                <h3>
+                    <b>05</b>
+                    Financial plan
+                </h3>
+
+                <div id="financial_plan" class="copy"></div>
+
+            </article>
+
+
+            <!-- INVESTOR PITCH -->
+            <article class="report wide">
+
+                <h3>
+                    <b>06</b>
+                    Investor pitch
+                </h3>
+
+                <div id="investor_pitch" class="copy"></div>
+
+            </article>
+
+
+            <!-- SWOT -->
+            <article class="report wide">
+
+                <h3>
+                    <b>07</b>
+                    SWOT analysis
+                </h3>
+
+                <div class="swot" id="swot"></div>
+
+            </article>
+
+
+            <!-- BUSINESS MODEL CANVAS -->
+            <article class="report wide">
+
+                <h3>
+                    <b>08</b>
+                    Business model canvas
+                </h3>
+
+                <div class="canvas" id="canvas"></div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+    <section class="panel hidden" id="history">
+
+        <div class="panel-head">
+
+            <div>
+                <small>WORKSPACE ARCHIVE</small>
+
+                <h2>Strategy history</h2>
+
+                <p>
+                    Previous analysis sessions saved locally.
+                </p>
+            </div>
+
+            <button id="refresh" class="outline">
+                Refresh ↻
+            </button>
+
+        </div>
+
+        <div id="history-list"></div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <b>STRATOVA AI</b>
+
+        <span>
+            Strategic clarity for the next big thing.
+        </span>
+
+    </footer>
+
+</main>
+
+</div>
+
+<!-- TOAST -->
+
+<div id="toast"></div>
+
+<!-- JAVASCRIPT -->
+
+<script src="/static/app.js?v=2"></script>
+
+</body>
+</html>
